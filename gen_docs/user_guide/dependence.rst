@@ -10,7 +10,7 @@ Python Requirements
 
 RadarSimPy requires the following Python packages:
 
-* **Python** >= 3.10
+* **Python** >= 3.11
 * **NumPy** >= 2.0 - Numerical computing and array operations
 * **SciPy** >= 1.11.0 - Scientific computing and signal processing algorithms
 
@@ -39,6 +39,47 @@ Or install individually:
 .. code-block:: bash
 
     pip install numpy scipy trimesh
+
+Build Requirements (Source Builds)
+----------------------------------
+
+For users building RadarSimPy from source, the following compiler and build tool requirements apply:
+
+**C++ Standard**
+
+* **C++ Standard**: C++23 (ISO/IEC 14882:2023)
+* RadarSimPy leverages modern C++23 features including:
+  
+  * ``std::expected`` for error handling
+  * ``std::mdspan`` for multi-dimensional array views
+  * C++20 Ranges library for expressive algorithms
+  * Enhanced ``constexpr`` support for compile-time computations
+
+**Compiler Requirements**
+
++----------------+------------------+------------------------------------------+
+| Platform       | Compiler         | Minimum Version                          |
++================+==================+==========================================+
+| Ubuntu 22.04   | GCC              | 11.4 or later                            |
++----------------+------------------+------------------------------------------+
+| Ubuntu 24.04   | GCC              | 13.2 or later                            |
++----------------+------------------+------------------------------------------+
+| Windows        | MSVC             | Visual Studio 2022 (17.6+)               |
++----------------+------------------+------------------------------------------+
+| macOS (Intel)  | GCC              | 14.0 or later (via Homebrew)             |
++----------------+------------------+------------------------------------------+
+| macOS (ARM)    | Apple Clang      | 15.0 or later (Xcode 15+)                |
++----------------+------------------+------------------------------------------+
+
+**Build Tools**
+
+* **CMake**: 3.21 or higher (required for CMake presets)
+* **Python**: 3.11 or higher
+* **Cython**: 0.29 or higher
+
+.. note::
+   Pre-built binaries are available for users who don't need to build from source. 
+   See the `RadarSimPy downloads page <https://radarsimx.com/product/radarsimpy/>`_ for pre-compiled packages.
 
 System Requirements
 -------------------

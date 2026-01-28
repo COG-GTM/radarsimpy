@@ -64,9 +64,9 @@ radarsimpy/
 
 ### System Requirements
 
-- **Python**: 3.10 or higher
-- **CMake**: 3.20 or higher
-- **C++ Compiler**: Support for C++20 or higher
+- **Python**: 3.11 or higher
+- **CMake**: 3.21 or higher (3.21+ required for CMake presets)
+- **C++ Compiler**: Support for C++23 (GCC 11+, MSVC 2022 17.6+, Clang 15+)
 
 ### Python Dependencies
 

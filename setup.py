@@ -143,14 +143,14 @@ class BuildConfig:
         """
         if self.os_type == "Linux":
             self.link_args = ["-Wl,-rpath,$ORIGIN"]
-            self.compile_args = ["-std=c++20"]
+            self.compile_args = ["-std=c++23"]
             self.lib_dirs = ["src/radarsimcpp/build"]
             self.libs = []
             self.nvcc_name = "nvcc"
             self.cuda_lib_dir = "lib64"
 
         elif self.os_type == "Darwin":  # macOS
-            self.compile_args = ["-std=c++20"]
+            self.compile_args = ["-std=c++23"]
             self.link_args = ["-Wl,-rpath,@loader_path"]
             self.lib_dirs = ["src/radarsimcpp/build"]
             self.libs = []
@@ -159,7 +159,7 @@ class BuildConfig:
 
         elif self.os_type == "Windows":
             self.link_args = []
-            self.compile_args = ["/std:c++20"]
+            self.compile_args = ["/std:c++latest"]
             self.lib_dirs = ["src/radarsimcpp/build/Release"]
             self.libs = []
             self.nvcc_name = "nvcc.exe"
@@ -421,7 +421,7 @@ def main() -> None:
         url=PACKAGE_URL,
         packages=find_packages(),
         install_requires=requirements,
-        python_requires=">=3.10",
+        python_requires=">=3.11",
         cmdclass={"build_ext": build_ext},
         ext_modules=cythonize(
             ext_modules,
@@ -434,10 +434,10 @@ def main() -> None:
             "Intended Audience :: Science/Research",
             "Operating System :: OS Independent",
             "Programming Language :: Python :: 3",
-            "Programming Language :: Python :: 3.10",
             "Programming Language :: Python :: 3.11",
             "Programming Language :: Python :: 3.12",
             "Programming Language :: Python :: 3.13",
+            "Programming Language :: Python :: 3.14",
             "Programming Language :: C++",
             "Programming Language :: Cython",
             "Topic :: Scientific/Engineering",
