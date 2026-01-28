@@ -47,11 +47,18 @@ radarsimpy/
 ├── build.sh                      # Linux/macOS build script
 ├── build_config.py               # Build configuration validation
 ├── build_instructions.md         # This file
+├── CMakePresets.json             # CMake presets for standardized builds
+├── docker/                       # Docker build environments
+│   ├── Dockerfile.ubuntu22       # Ubuntu 22.04 build environment
+│   ├── Dockerfile.ubuntu24       # Ubuntu 24.04 build environment
+│   └── Dockerfile.ubuntu22-cuda  # Ubuntu 22.04 with CUDA support
+├── Justfile                      # Cross-platform task runner
 ├── LICENSE                       # License file (RadarSimPy)
+├── pyproject.toml                # Python package configuration (PEP 621)
 ├── README.md                     # Project overview
 ├── requirements-dev.txt          # Development dependencies
 ├── requirements.txt              # Runtime dependencies
-└── setup.py                      # Python package setup
+└── setup.py                      # Python package setup (legacy)
 ```
 
 ### Key Directories
@@ -64,8 +71,8 @@ radarsimpy/
 
 ### System Requirements
 
-- **Python**: 3.10 or higher
-- **CMake**: 3.20 or higher
+- **Python**: 3.11 or higher
+- **CMake**: 3.21 or higher (3.21+ required for CMake presets)
 - **C++ Compiler**: Support for C++20 or higher
 
 ### Python Dependencies
@@ -75,6 +82,171 @@ Install the required Python packages:
 ```bash
 pip install -r requirements-dev.txt
 ```
+
+## Modern Build Methods
+
+RadarSimPy provides several modern build methods in addition to the traditional shell scripts. These methods offer standardized configurations, cross-platform compatibility, and reproducible builds.
+
+### Using CMake Presets (Recommended)
+
+CMake presets provide standardized build configurations that work consistently across all platforms. The `CMakePresets.json` file defines presets for different platforms, tiers, and architectures.
+
+#### Available Presets
+
+**Linux (Ubuntu 22.04 with GCC 11):**
+- `linux-standard-cpu` - Standard tier CPU build
+- `linux-standard-gpu` - Standard tier GPU build with CUDA
+- `linux-free-cpu` - Free tier CPU build
+- `linux-free-gpu` - Free tier GPU build with CUDA
+
+**Linux (Ubuntu 24.04 with GCC 13):**
+- `linux-standard-cpu-gcc13` - Standard tier CPU build
+- `linux-standard-gpu-gcc13` - Standard tier GPU build with CUDA
+- `linux-free-cpu-gcc13` - Free tier CPU build
+- `linux-free-gpu-gcc13` - Free tier GPU build with CUDA
+
+**Windows (MSVC):**
+- `windows-standard-cpu` - Standard tier CPU build
+- `windows-standard-gpu` - Standard tier GPU build with CUDA
+- `windows-free-cpu` - Free tier CPU build
+- `windows-free-gpu` - Free tier GPU build with CUDA
+
+**macOS (Intel x64 with GCC 14):**
+- `macos-intel-standard-cpu` - Standard tier CPU build
+- `macos-intel-free-cpu` - Free tier CPU build
+
+**macOS (Apple Silicon with Clang):**
+- `macos-arm-standard-cpu` - Standard tier CPU build
+- `macos-arm-free-cpu` - Free tier CPU build
+
+**Debug Builds:**
+- `linux-debug` - Linux debug build
+- `windows-debug` - Windows debug build
+- `macos-debug` - macOS debug build
+
+#### Using CMake Presets
+
+```bash
+# List available presets
+cmake --list-presets -S src/radarsimcpp
+
+# Configure with a preset
+cmake --preset linux-standard-cpu -S src/radarsimcpp
+
+# Build with a preset
+cmake --build --preset linux-standard-cpu
+
+# Run tests with a preset
+ctest --preset linux-standard-cpu
+```
+
+### Using Just Task Runner
+
+The `Justfile` provides a unified cross-platform build interface using [Just](https://github.com/casey/just), a modern command runner.
+
+#### Installing Just
+
+```bash
+# Windows
+winget install Casey.Just
+
+# macOS
+brew install just
+
+# Linux (via cargo)
+cargo install just
+
+# Linux (via snap)
+snap install --edge --classic just
+```
+
+#### Just Commands
+
+```bash
+# Show all available commands
+just
+
+# Default build (standard tier, CPU)
+just build
+
+# GPU build (requires CUDA)
+just build-gpu
+
+# Free tier build
+just build-free
+
+# Debug build
+just build-debug
+
+# Run all tests
+just test
+
+# Clean build artifacts
+just clean
+
+# Build documentation
+just docs
+
+# Setup development environment
+just setup-dev
+
+# Validate build environment
+just check-env
+```
+
+#### Using CMake Presets with Just
+
+```bash
+# Build using a specific CMake preset
+just preset-build linux-standard-cpu
+
+# List available presets
+just list-presets
+```
+
+### Using Docker (Reproducible Builds)
+
+Docker provides reproducible build environments that work consistently regardless of your host system configuration.
+
+#### Building Docker Images
+
+```bash
+# Build Ubuntu 22.04 image
+docker build -t radarsimpy:ubuntu22.04 -f docker/Dockerfile.ubuntu22 .
+
+# Build Ubuntu 24.04 image
+docker build -t radarsimpy:ubuntu24.04 -f docker/Dockerfile.ubuntu24 .
+
+# Build Ubuntu 22.04 with CUDA image
+docker build -t radarsimpy:ubuntu22.04-cuda -f docker/Dockerfile.ubuntu22-cuda .
+```
+
+#### Building with Docker
+
+```bash
+# CPU build using Ubuntu 22.04
+docker run --rm -v "$(pwd):/workspace" radarsimpy:ubuntu22.04 ./build.sh
+
+# CPU build using Just
+docker run --rm -v "$(pwd):/workspace" radarsimpy:ubuntu22.04 just build
+
+# GPU build (requires nvidia-docker)
+docker run --rm --gpus all -v "$(pwd):/workspace" radarsimpy:ubuntu22.04-cuda ./build.sh --arch=gpu
+
+# Run tests in Docker
+docker run --rm -v "$(pwd):/workspace" radarsimpy:ubuntu22.04 just test
+
+# Interactive shell
+docker run -it --rm -v "$(pwd):/workspace" radarsimpy:ubuntu22.04 bash
+```
+
+#### Docker Images
+
+| Image | Base | Compiler | Python | Use Case |
+|-------|------|----------|--------|----------|
+| `radarsimpy:ubuntu22.04` | Ubuntu 22.04 | GCC 11 | 3.11 | Standard CPU builds |
+| `radarsimpy:ubuntu24.04` | Ubuntu 24.04 | GCC 13 | 3.12 | Latest Ubuntu builds |
+| `radarsimpy:ubuntu22.04-cuda` | CUDA 12.4 + Ubuntu 22.04 | GCC 11 | 3.11 | GPU builds |
 
 ## Validate Build Environment
 

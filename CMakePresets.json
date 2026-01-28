@@ -1,0 +1,437 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "standard",
+      "hidden": true,
+      "cacheVariables": {
+        "RADARSIMPY_TIER": "standard"
+      }
+    },
+    {
+      "name": "free",
+      "hidden": true,
+      "cacheVariables": {
+        "RADARSIMPY_TIER": "free"
+      }
+    },
+    {
+      "name": "cpu",
+      "hidden": true,
+      "cacheVariables": {
+        "RADARSIMPY_ARCH": "cpu",
+        "USE_CUDA": "OFF"
+      }
+    },
+    {
+      "name": "gpu",
+      "hidden": true,
+      "cacheVariables": {
+        "RADARSIMPY_ARCH": "gpu",
+        "USE_CUDA": "ON"
+      }
+    },
+    {
+      "name": "linux-gcc11",
+      "displayName": "Linux GCC 11",
+      "description": "Build for Ubuntu 22.04 with GCC 11",
+      "inherits": ["base"],
+      "generator": "Unix Makefiles",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-11",
+        "CMAKE_CXX_COMPILER": "g++-11"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "linux-gcc13",
+      "displayName": "Linux GCC 13",
+      "description": "Build for Ubuntu 24.04 with GCC 13",
+      "inherits": ["base"],
+      "generator": "Unix Makefiles",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-13",
+        "CMAKE_CXX_COMPILER": "g++-13"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "linux-standard-cpu",
+      "displayName": "Linux Standard CPU (GCC 11)",
+      "description": "Standard tier CPU build for Ubuntu 22.04",
+      "inherits": ["linux-gcc11", "standard", "cpu"],
+      "binaryDir": "${sourceDir}/build/linux-standard-cpu"
+    },
+    {
+      "name": "linux-standard-cpu-gcc13",
+      "displayName": "Linux Standard CPU (GCC 13)",
+      "description": "Standard tier CPU build for Ubuntu 24.04",
+      "inherits": ["linux-gcc13", "standard", "cpu"],
+      "binaryDir": "${sourceDir}/build/linux-standard-cpu-gcc13"
+    },
+    {
+      "name": "linux-standard-gpu",
+      "displayName": "Linux Standard GPU (GCC 11)",
+      "description": "Standard tier GPU build for Ubuntu 22.04 with CUDA",
+      "inherits": ["linux-gcc11", "standard", "gpu"],
+      "binaryDir": "${sourceDir}/build/linux-standard-gpu",
+      "cacheVariables": {
+        "CMAKE_CUDA_COMPILER": "/usr/local/cuda/bin/nvcc",
+        "CMAKE_CUDA_ARCHITECTURES": "60;70;75;80;86;89;90"
+      }
+    },
+    {
+      "name": "linux-standard-gpu-gcc13",
+      "displayName": "Linux Standard GPU (GCC 13)",
+      "description": "Standard tier GPU build for Ubuntu 24.04 with CUDA",
+      "inherits": ["linux-gcc13", "standard", "gpu"],
+      "binaryDir": "${sourceDir}/build/linux-standard-gpu-gcc13",
+      "cacheVariables": {
+        "CMAKE_CUDA_COMPILER": "/usr/local/cuda/bin/nvcc",
+        "CMAKE_CUDA_ARCHITECTURES": "60;70;75;80;86;89;90"
+      }
+    },
+    {
+      "name": "linux-free-cpu",
+      "displayName": "Linux Free CPU (GCC 11)",
+      "description": "Free tier CPU build for Ubuntu 22.04",
+      "inherits": ["linux-gcc11", "free", "cpu"],
+      "binaryDir": "${sourceDir}/build/linux-free-cpu"
+    },
+    {
+      "name": "linux-free-cpu-gcc13",
+      "displayName": "Linux Free CPU (GCC 13)",
+      "description": "Free tier CPU build for Ubuntu 24.04",
+      "inherits": ["linux-gcc13", "free", "cpu"],
+      "binaryDir": "${sourceDir}/build/linux-free-cpu-gcc13"
+    },
+    {
+      "name": "linux-free-gpu",
+      "displayName": "Linux Free GPU (GCC 11)",
+      "description": "Free tier GPU build for Ubuntu 22.04 with CUDA",
+      "inherits": ["linux-gcc11", "free", "gpu"],
+      "binaryDir": "${sourceDir}/build/linux-free-gpu",
+      "cacheVariables": {
+        "CMAKE_CUDA_COMPILER": "/usr/local/cuda/bin/nvcc",
+        "CMAKE_CUDA_ARCHITECTURES": "60;70;75;80;86;89;90"
+      }
+    },
+    {
+      "name": "linux-free-gpu-gcc13",
+      "displayName": "Linux Free GPU (GCC 13)",
+      "description": "Free tier GPU build for Ubuntu 24.04 with CUDA",
+      "inherits": ["linux-gcc13", "free", "gpu"],
+      "binaryDir": "${sourceDir}/build/linux-free-gpu-gcc13",
+      "cacheVariables": {
+        "CMAKE_CUDA_COMPILER": "/usr/local/cuda/bin/nvcc",
+        "CMAKE_CUDA_ARCHITECTURES": "60;70;75;80;86;89;90"
+      }
+    },
+    {
+      "name": "windows-msvc",
+      "displayName": "Windows MSVC",
+      "description": "Build for Windows with MSVC",
+      "inherits": ["base"],
+      "generator": "Visual Studio 17 2022",
+      "architecture": {
+        "value": "x64",
+        "strategy": "set"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "windows-standard-cpu",
+      "displayName": "Windows Standard CPU",
+      "description": "Standard tier CPU build for Windows",
+      "inherits": ["windows-msvc", "standard", "cpu"],
+      "binaryDir": "${sourceDir}/build/windows-standard-cpu"
+    },
+    {
+      "name": "windows-standard-gpu",
+      "displayName": "Windows Standard GPU",
+      "description": "Standard tier GPU build for Windows with CUDA",
+      "inherits": ["windows-msvc", "standard", "gpu"],
+      "binaryDir": "${sourceDir}/build/windows-standard-gpu",
+      "cacheVariables": {
+        "CMAKE_CUDA_ARCHITECTURES": "60;70;75;80;86;89;90"
+      }
+    },
+    {
+      "name": "windows-free-cpu",
+      "displayName": "Windows Free CPU",
+      "description": "Free tier CPU build for Windows",
+      "inherits": ["windows-msvc", "free", "cpu"],
+      "binaryDir": "${sourceDir}/build/windows-free-cpu"
+    },
+    {
+      "name": "windows-free-gpu",
+      "displayName": "Windows Free GPU",
+      "description": "Free tier GPU build for Windows with CUDA",
+      "inherits": ["windows-msvc", "free", "gpu"],
+      "binaryDir": "${sourceDir}/build/windows-free-gpu",
+      "cacheVariables": {
+        "CMAKE_CUDA_ARCHITECTURES": "60;70;75;80;86;89;90"
+      }
+    },
+    {
+      "name": "macos-intel",
+      "displayName": "macOS Intel (x64)",
+      "description": "Build for macOS Intel with GCC 14",
+      "inherits": ["base"],
+      "generator": "Unix Makefiles",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-14",
+        "CMAKE_CXX_COMPILER": "g++-14",
+        "CMAKE_OSX_ARCHITECTURES": "x86_64"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "macos-arm",
+      "displayName": "macOS ARM (Apple Silicon)",
+      "description": "Build for macOS Apple Silicon with Clang",
+      "inherits": ["base"],
+      "generator": "Unix Makefiles",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_OSX_ARCHITECTURES": "arm64"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "macos-intel-standard-cpu",
+      "displayName": "macOS Intel Standard CPU",
+      "description": "Standard tier CPU build for macOS Intel",
+      "inherits": ["macos-intel", "standard", "cpu"],
+      "binaryDir": "${sourceDir}/build/macos-intel-standard-cpu"
+    },
+    {
+      "name": "macos-intel-free-cpu",
+      "displayName": "macOS Intel Free CPU",
+      "description": "Free tier CPU build for macOS Intel",
+      "inherits": ["macos-intel", "free", "cpu"],
+      "binaryDir": "${sourceDir}/build/macos-intel-free-cpu"
+    },
+    {
+      "name": "macos-arm-standard-cpu",
+      "displayName": "macOS ARM Standard CPU",
+      "description": "Standard tier CPU build for macOS Apple Silicon",
+      "inherits": ["macos-arm", "standard", "cpu"],
+      "binaryDir": "${sourceDir}/build/macos-arm-standard-cpu"
+    },
+    {
+      "name": "macos-arm-free-cpu",
+      "displayName": "macOS ARM Free CPU",
+      "description": "Free tier CPU build for macOS Apple Silicon",
+      "inherits": ["macos-arm", "free", "cpu"],
+      "binaryDir": "${sourceDir}/build/macos-arm-free-cpu"
+    },
+    {
+      "name": "debug",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "linux-debug",
+      "displayName": "Linux Debug (GCC 11)",
+      "description": "Debug build for Linux with GCC 11",
+      "inherits": ["linux-gcc11", "standard", "cpu", "debug"],
+      "binaryDir": "${sourceDir}/build/linux-debug"
+    },
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Debug",
+      "description": "Debug build for Windows with MSVC",
+      "inherits": ["windows-msvc", "standard", "cpu", "debug"],
+      "binaryDir": "${sourceDir}/build/windows-debug"
+    },
+    {
+      "name": "macos-debug",
+      "displayName": "macOS Debug (ARM)",
+      "description": "Debug build for macOS Apple Silicon",
+      "inherits": ["macos-arm", "standard", "cpu", "debug"],
+      "binaryDir": "${sourceDir}/build/macos-debug"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-standard-cpu",
+      "configurePreset": "linux-standard-cpu",
+      "jobs": 0
+    },
+    {
+      "name": "linux-standard-cpu-gcc13",
+      "configurePreset": "linux-standard-cpu-gcc13",
+      "jobs": 0
+    },
+    {
+      "name": "linux-standard-gpu",
+      "configurePreset": "linux-standard-gpu",
+      "jobs": 0
+    },
+    {
+      "name": "linux-standard-gpu-gcc13",
+      "configurePreset": "linux-standard-gpu-gcc13",
+      "jobs": 0
+    },
+    {
+      "name": "linux-free-cpu",
+      "configurePreset": "linux-free-cpu",
+      "jobs": 0
+    },
+    {
+      "name": "linux-free-cpu-gcc13",
+      "configurePreset": "linux-free-cpu-gcc13",
+      "jobs": 0
+    },
+    {
+      "name": "linux-free-gpu",
+      "configurePreset": "linux-free-gpu",
+      "jobs": 0
+    },
+    {
+      "name": "linux-free-gpu-gcc13",
+      "configurePreset": "linux-free-gpu-gcc13",
+      "jobs": 0
+    },
+    {
+      "name": "windows-standard-cpu",
+      "configurePreset": "windows-standard-cpu",
+      "configuration": "Release",
+      "jobs": 0
+    },
+    {
+      "name": "windows-standard-gpu",
+      "configurePreset": "windows-standard-gpu",
+      "configuration": "Release",
+      "jobs": 0
+    },
+    {
+      "name": "windows-free-cpu",
+      "configurePreset": "windows-free-cpu",
+      "configuration": "Release",
+      "jobs": 0
+    },
+    {
+      "name": "windows-free-gpu",
+      "configurePreset": "windows-free-gpu",
+      "configuration": "Release",
+      "jobs": 0
+    },
+    {
+      "name": "macos-intel-standard-cpu",
+      "configurePreset": "macos-intel-standard-cpu",
+      "jobs": 0
+    },
+    {
+      "name": "macos-intel-free-cpu",
+      "configurePreset": "macos-intel-free-cpu",
+      "jobs": 0
+    },
+    {
+      "name": "macos-arm-standard-cpu",
+      "configurePreset": "macos-arm-standard-cpu",
+      "jobs": 0
+    },
+    {
+      "name": "macos-arm-free-cpu",
+      "configurePreset": "macos-arm-free-cpu",
+      "jobs": 0
+    },
+    {
+      "name": "linux-debug",
+      "configurePreset": "linux-debug",
+      "jobs": 0
+    },
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-debug",
+      "configuration": "Debug",
+      "jobs": 0
+    },
+    {
+      "name": "macos-debug",
+      "configurePreset": "macos-debug",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "linux-standard-cpu",
+      "configurePreset": "linux-standard-cpu",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "jobs": 0
+      }
+    },
+    {
+      "name": "linux-standard-cpu-gcc13",
+      "configurePreset": "linux-standard-cpu-gcc13",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "jobs": 0
+      }
+    },
+    {
+      "name": "windows-standard-cpu",
+      "configurePreset": "windows-standard-cpu",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "jobs": 0
+      }
+    },
+    {
+      "name": "macos-arm-standard-cpu",
+      "configurePreset": "macos-arm-standard-cpu",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "jobs": 0
+      }
+    }
+  ]
+}
