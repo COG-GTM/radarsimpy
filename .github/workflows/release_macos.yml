@@ -7,11 +7,11 @@ name: Release on MacOS
 # architectures to provide comprehensive macOS coverage.
 #
 # Build Matrix:
-# - macOS 13 (Intel x64): GCC-14 compiler, 10 builds (5 Python × 2 tiers)
-# - macOS 15 (Apple Silicon ARM64): Clang compiler, 10 builds (5 Python × 2 tiers)
-# - Python versions: 3.10, 3.11, 3.12, 3.13, 3.14
+# - macOS 15 (Intel x64): GCC-14 compiler, 8 builds (4 Python × 2 tiers)
+# - macOS 15 (Apple Silicon ARM64): Clang compiler, 8 builds (4 Python × 2 tiers)
+# - Python versions: 3.11, 3.12, 3.13, 3.14
 # - Build tiers: standard (full features), free (limited features)
-# - Total builds: 20
+# - Total builds: 16
 #
 # Features:
 # - Comprehensive caching (pip, Homebrew, ccache)
@@ -53,14 +53,6 @@ jobs:
         include:
           # MacOS x64 Standard builds
           - os: macos-15-intel
-            python-version: "3.10"
-            c_compiler: gcc-14
-            cxx_compiler: g++-14
-            xcode_version: "16.4"
-            tier: standard
-            arch: cpu
-            artifact_name: radarsimpy_macos_py3.10
-          - os: macos-15-intel
             python-version: "3.11"
             c_compiler: gcc-14
             cxx_compiler: g++-14
@@ -93,14 +85,6 @@ jobs:
             arch: cpu
             artifact_name: radarsimpy_macos_py3.14
           # MacOS x64 Free Tier builds
-          - os: macos-15-intel
-            python-version: "3.10"
-            c_compiler: gcc-14
-            cxx_compiler: g++-14
-            xcode_version: "16.4"
-            tier: free
-            arch: cpu
-            artifact_name: radarsimpy_macos_py3.10_freetier
           - os: macos-15-intel
             python-version: "3.11"
             c_compiler: gcc-14
@@ -135,14 +119,6 @@ jobs:
             artifact_name: radarsimpy_macos_py3.14_freetier
           # MacOS ARM64 (Apple Silicon) Standard builds
           - os: macos-15
-            python-version: "3.10"
-            c_compiler: clang
-            cxx_compiler: clang++
-            xcode_version: "16.4"
-            tier: standard
-            arch: cpu
-            artifact_name: radarsimpy_macos_arm_py3.10
-          - os: macos-15
             python-version: "3.11"
             c_compiler: clang
             cxx_compiler: clang++
@@ -175,14 +151,6 @@ jobs:
             arch: cpu
             artifact_name: radarsimpy_macos_arm_py3.14
           # MacOS ARM64 (Apple Silicon) Free Tier builds
-          - os: macos-15
-            python-version: "3.10"
-            c_compiler: clang
-            cxx_compiler: clang++
-            xcode_version: "16.4"
-            tier: free
-            arch: cpu
-            artifact_name: radarsimpy_macos_arm_py3.10_freetier
           - os: macos-15
             python-version: "3.11"
             c_compiler: clang
