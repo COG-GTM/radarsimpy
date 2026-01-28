@@ -7,11 +7,11 @@ name: Release on Ubuntu GPU (CUDA 12)
 # to provide comprehensive Linux coverage with different GCC compiler versions.
 #
 # Build Matrix:
-# - Ubuntu 22.04 LTS: GCC-11 compiler, 10 builds (5 Python × 2 tiers)
-# - Ubuntu 24.04 LTS: GCC-13 compiler, 10 builds (5 Python × 2 tiers)
-# - Python versions: 3.10, 3.11, 3.12, 3.13, 3.14
+# - Ubuntu 22.04 LTS: GCC-11 compiler, 8 builds (4 Python × 2 tiers)
+# - Ubuntu 24.04 LTS: GCC-13 compiler, 8 builds (4 Python × 2 tiers)
+# - Python versions: 3.11, 3.12, 3.13, 3.14
 # - Build tiers: standard (full features), free (limited features)
-# - Total builds: 20
+# - Total builds: 16
 #
 # Features:
 # - Comprehensive caching (pip, ccache)
@@ -54,13 +54,6 @@ jobs:
         include:
           # Ubuntu 22.04 with GCC-11 Standard builds
           - os: ubuntu-22.04
-            python-version: "3.10"
-            c_compiler: gcc-11
-            cxx_compiler: g++-11
-            tier: standard
-            arch: gpu
-            artifact_name: radarsimpy_ubuntu_22_04_py3.10
-          - os: ubuntu-22.04
             python-version: "3.11"
             c_compiler: gcc-11
             cxx_compiler: g++-11
@@ -89,13 +82,6 @@ jobs:
             arch: gpu
             artifact_name: radarsimpy_ubuntu_22_04_py3.14
           # Ubuntu 22.04 with GCC-11 Free Tier builds
-          - os: ubuntu-22.04
-            python-version: "3.10"
-            c_compiler: gcc-11
-            cxx_compiler: g++-11
-            tier: free
-            arch: gpu
-            artifact_name: radarsimpy_ubuntu_22_04_py3.10_freetier
           - os: ubuntu-22.04
             python-version: "3.11"
             c_compiler: gcc-11
@@ -126,13 +112,6 @@ jobs:
             artifact_name: radarsimpy_ubuntu_22_04_py3.14_freetier
           # Ubuntu 24.04 with GCC-13 Standard builds
           - os: ubuntu-24.04
-            python-version: "3.10"
-            c_compiler: gcc-13
-            cxx_compiler: g++-13
-            tier: standard
-            arch: gpu
-            artifact_name: radarsimpy_ubuntu_24_04_py3.10
-          - os: ubuntu-24.04
             python-version: "3.11"
             c_compiler: gcc-13
             cxx_compiler: g++-13
@@ -161,13 +140,6 @@ jobs:
             arch: gpu
             artifact_name: radarsimpy_ubuntu_24_04_py3.14
           # Ubuntu 24.04 with GCC-13 Free Tier builds
-          - os: ubuntu-24.04
-            python-version: "3.10"
-            c_compiler: gcc-13
-            cxx_compiler: g++-13
-            tier: free
-            arch: gpu
-            artifact_name: radarsimpy_ubuntu_24_04_py3.10_freetier
           - os: ubuntu-24.04
             python-version: "3.11"
             c_compiler: gcc-13

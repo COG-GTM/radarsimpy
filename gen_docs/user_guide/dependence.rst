@@ -10,7 +10,7 @@ Python Requirements
 
 RadarSimPy requires the following Python packages:
 
-* **Python** >= 3.10
+* **Python** >= 3.11
 * **NumPy** >= 2.0 - Numerical computing and array operations
 * **SciPy** >= 1.11.0 - Scientific computing and signal processing algorithms
 

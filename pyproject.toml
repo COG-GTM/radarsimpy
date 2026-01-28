@@ -1,0 +1,162 @@
+[build-system]
+requires = ["setuptools>=65.0.0", "wheel", "cython>=0.29.0", "numpy>=2.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "radarsimpy"
+dynamic = ["version"]
+description = "A Python-based Radar Simulator"
+readme = "README.md"
+license = {text = "Proprietary"}
+authors = [
+    {name = "RadarSimX", email = "info@radarsimx.com"}
+]
+maintainers = [
+    {name = "RadarSimX", email = "info@radarsimx.com"}
+]
+keywords = ["radar", "simulation", "signal-processing", "python", "cython", "fmcw", "doppler"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: C++",
+    "Programming Language :: Cython",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0.0",
+    "scipy>=1.11.0",
+    "trimesh>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "cython>=0.29.0",
+    "setuptools>=65.0.0",
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-xdist>=3.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "isort>=5.10.0",
+    "mypy>=0.991",
+    "pylint>=2.15.0",
+]
+docs = [
+    "sphinx>=5.0.0",
+    "pydata-sphinx-theme>=0.16.0",
+]
+mesh = [
+    "pymeshlab>=2022.2",
+    "pyvista>=0.43.0",
+    "meshio>=5.3.0",
+]
+cuda = [
+    "cupy>=12.0.0",
+]
+all = [
+    "radarsimpy[dev,docs,mesh,cuda]",
+]
+
+[project.urls]
+Homepage = "https://radarsimx.com"
+Documentation = "https://radarsimx.github.io/radarsimpy/"
+Repository = "https://github.com/radarsimx/radarsimpy"
+"Bug Reports" = "https://github.com/radarsimx/radarsimpy/issues"
+Changelog = "https://github.com/radarsimx/radarsimpy/blob/master/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["radarsimpy", "radarsimpy.lib"]
+
+[tool.setuptools.dynamic]
+version = {attr = "radarsimpy.__version__"}
+
+[tool.setuptools.package-data]
+radarsimpy = ["*.pyx", "*.pxd", "*.so", "*.dylib", "*.pyd", "*.dll"]
+"radarsimpy.lib" = ["*.pyx", "*.pxd", "*.so", "*.dylib", "*.pyd", "*.dll"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311", "py312", "py313"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | \.venv
+    | build
+    | dist
+    | \.eggs
+    | radarsimpy\.egg-info
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+skip = [".git", ".venv", "build", "dist"]
+known_first_party = ["radarsimpy"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+ignore_missing_imports = true
+exclude = [
+    "build",
+    "dist",
+    ".venv",
+    "tests",
+]
+
+[tool.pylint.main]
+ignore = ["build", "dist", ".venv"]
+py-version = "3.11"
+
+[tool.pylint.messages_control]
+disable = [
+    "C0114",  # missing-module-docstring
+    "C0115",  # missing-class-docstring
+    "C0116",  # missing-function-docstring
+    "R0913",  # too-many-arguments
+    "R0914",  # too-many-locals
+    "W0511",  # fixme
+]
+
+[tool.pylint.format]
+max-line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src/radarsimpy"]
+omit = ["*/tests/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
