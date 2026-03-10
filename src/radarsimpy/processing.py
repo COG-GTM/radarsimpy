@@ -117,6 +117,50 @@ def range_doppler_fft(
     return doppler_fft(range_fft(data, rwin=rwin, n=rn), dwin=dwin, n=dn)
 
 
+def mti_2pulse(data: NDArray) -> NDArray:
+    """
+    2-pulse Moving Target Indication (MTI) filter
+
+    Suppresses stationary clutter by computing the first-order difference
+    along the pulse (slow-time) axis: ``y[n] = x[n] - x[n-1]``
+
+    :param numpy.3darray data:
+        Baseband data, ``[channels, pulses, adc_samples]``
+
+    :return: A 3D array of MTI filtered data,
+        ``[channels, pulses - 1, adc_samples]``
+    :rtype: numpy.3darray
+
+    *Reference*
+
+    Richards, M. A., Scheer, J. A., & Holm, W. A. (2010).
+    Principles of Modern Radar: Basic Principles. SciTech Publishing.
+    """
+    return np.diff(data, n=1, axis=1)
+
+
+def mti_3pulse(data: NDArray) -> NDArray:
+    """
+    3-pulse Moving Target Indication (MTI) filter
+
+    Suppresses stationary clutter by computing the second-order difference
+    along the pulse (slow-time) axis: ``y[n] = x[n] - 2*x[n-1] + x[n-2]``
+
+    :param numpy.3darray data:
+        Baseband data, ``[channels, pulses, adc_samples]``
+
+    :return: A 3D array of MTI filtered data,
+        ``[channels, pulses - 2, adc_samples]``
+    :rtype: numpy.3darray
+
+    *Reference*
+
+    Richards, M. A., Scheer, J. A., & Holm, W. A. (2010).
+    Principles of Modern Radar: Basic Principles. SciTech Publishing.
+    """
+    return np.diff(data, n=2, axis=1)
+
+
 def cfar_ca_1d(
     data: NDArray,
     guard: int,
